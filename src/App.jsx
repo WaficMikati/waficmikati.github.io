@@ -752,6 +752,8 @@ function parseMermaidCode(code) {
 
     // Nodes
     for (const lineInfo of lines) {
+      // Lines already read as edges would match as one box with a label spanning both.
+      if (handled.has(lineInfo.lineNo)) continue
       const line = lineInfo.trimmed
       const modern = parseModernNodeToken(line)
       if (modern) {
